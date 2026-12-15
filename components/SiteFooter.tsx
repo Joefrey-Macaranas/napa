@@ -121,6 +121,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/testimonials" className="text-slate-600 hover:text-slate-900 hover:underline">
+                    Testimonials
+                  </Link>
+                </li>
+                <li>
                   <Link href="/faq" className="text-slate-600 hover:text-slate-900 hover:underline">
                     Frequently Asked Questions
                   </Link>
@@ -193,6 +198,14 @@ export function SiteFooter() {
                   >
                     Accessibility Statement
                   </button>
+                </li>
+                <li>
+                  <Link
+                    href="/testimonials/manage"
+                    className="text-slate-600 hover:text-slate-900 hover:underline"
+                  >
+                    Staff Review Portal
+                  </Link>
                 </li>
               </ul>
             </div>

@@ -419,16 +419,16 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: 't1',
     quote:
       'After my father’s knee replacement, the physical therapists and nurses at Napa Community Health Center helped him walk independently two weeks ahead of schedule. Every shift treated him with genuine patience.',
-    author: 'Margaret Callahan',
+    author: 'Margaret C.',
     relationship: 'Daughter of Rehabilitation Resident · Napa, CA',
-    serviceArea: 'Nursing & Rehab',
+    serviceArea: 'Nursing & Rehabilitation',
     rating: 5,
   },
   {
     id: 't2',
     quote:
       'Having on-site IV antibiotic therapy meant my mother could leave the hospital and recover near family in Napa instead of staying in an acute ward. The infusion nurses checked her line around the clock.',
-    author: 'David Hernandez',
+    author: 'David H.',
     relationship: 'Son of Infusion Patient · Sonoma Valley',
     serviceArea: 'IV Therapies',
     rating: 5,
@@ -437,34 +437,34 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: 't3',
     quote:
       'Social services walked us through Medicare paperwork and arranged home safety equipment before discharge. We always knew who to call and felt supported from admission through recovery.',
-    author: 'Elena Morales',
+    author: 'Elena M.',
     relationship: 'Spouse of Cardiac Care Resident · St. Helena, CA',
-    serviceArea: 'Cardiac & Social Services',
-    rating: 5,
+    serviceArea: 'Cardiac Care & Social Services',
+    rating: 4.5,
   },
   {
     id: 't4',
     quote:
       'The wound care team cleared up a stubborn post-surgical incision that had lingered for weeks. Weekly physician reviews and attentive daily dressing changes made all the difference.',
-    author: 'Robert Takahashi',
+    author: 'Robert T.',
     relationship: 'Former Post-Acute Resident · Napa, CA',
     serviceArea: 'Wound Care Management',
-    rating: 5,
+    rating: 4,
   },
   {
     id: 't5',
     quote:
       'Clean hallways, sunny rooms, and nurses who actually know their residents by name. Visiting hours were welcoming and the clinical updates gave our family real peace of mind.',
-    author: 'Sandra Kowalski',
+    author: 'Sandra K.',
     relationship: 'Niece of Skilled Nursing Resident · American Canyon',
-    serviceArea: 'Skilled Nursing',
-    rating: 5,
+    serviceArea: 'Nursing Care',
+    rating: 4,
   },
   {
     id: 't6',
     quote:
       'Our family is deeply grateful for the calm, respectful environment in the Mental Health Unit. Staff collaborated closely with our doctor and kept us informed every single week.',
-    author: 'Thomas Bennett',
+    author: 'Thomas B.',
     relationship: 'Family Representative · Vallejo, CA',
     serviceArea: 'Mental Health Unit',
     rating: 5,

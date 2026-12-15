@@ -14,6 +14,7 @@ export function SiteHeader() {
   const [aboutPinned, setAboutPinned] = useState(false);
   const [servicesHovered, setServicesHovered] = useState(false);
   const [servicesPinned, setServicesPinned] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const navRef = useRef<HTMLElement>(null);
@@ -75,7 +76,7 @@ export function SiteHeader() {
         <nav
           ref={navRef}
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-5 xl:gap-6 lg:flex"
         >
           <Link
             href="/"
@@ -121,32 +122,38 @@ export function SiteHeader() {
               </button>
             </div>
 
-            {aboutMenuOpen && (
-              <div
-                role="menu"
-                aria-label="About Us submenu"
-                className="absolute left-0 top-full pt-2 w-48 z-50"
-              >
-                <div className="rounded-lg border border-slate-200 bg-white p-1.5 shadow-lg">
-                  <Link
-                    href="/about"
-                    role="menuitem"
-                    onClick={closeAllDesktopMenus}
-                    className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                  >
-                    About Us
-                  </Link>
-                  <Link
-                    href="/faq"
-                    role="menuitem"
-                    onClick={closeAllDesktopMenus}
-                    className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                  >
-                    FAQ
-                  </Link>
-                </div>
-              </div>
-            )}
+            <AnimatePresence>
+              {aboutMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.14 }}
+                  role="menu"
+                  aria-label="About Us submenu"
+                  className="absolute left-0 top-full pt-2 w-48 z-50"
+                >
+                  <div className="rounded-lg border border-slate-200 bg-white p-1.5 shadow-lg">
+                    <Link
+                      href="/about"
+                      role="menuitem"
+                      onClick={closeAllDesktopMenus}
+                      className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                    >
+                      About Us
+                    </Link>
+                    <Link
+                      href="/faq"
+                      role="menuitem"
+                      onClick={closeAllDesktopMenus}
+                      className="block rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                    >
+                      FAQ
+                    </Link>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Existing Services navigation item updated with dropdown to /services and verified Napa services */}
@@ -186,36 +193,50 @@ export function SiteHeader() {
               </button>
             </div>
 
-            {servicesMenuOpen && (
-              <div
-                role="menu"
-                aria-label="Services submenu"
-                className="absolute left-0 top-full pt-2 w-60 z-50"
-              >
-                <div className="rounded-lg border border-slate-200 bg-white p-1.5 shadow-lg">
-                  {serviceDropdownItems.map((item, idx) => (
-                    <React.Fragment key={item.href}>
-                      <Link
-                        href={item.href}
-                        role="menuitem"
-                        onClick={closeAllDesktopMenus}
-                        className={`block rounded-md px-3 py-2 text-sm transition-colors hover:bg-slate-50 hover:text-slate-900 ${
-                          idx === 0
-                            ? 'font-semibold text-lime-800'
-                            : 'font-medium text-slate-700'
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                      {idx === 0 && (
-                        <div className="my-1 border-t border-slate-100" aria-hidden="true" />
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-            )}
+            <AnimatePresence>
+              {servicesMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.14 }}
+                  role="menu"
+                  aria-label="Services submenu"
+                  className="absolute left-0 top-full pt-2 w-60 z-50"
+                >
+                  <div className="rounded-lg border border-slate-200 bg-white p-1.5 shadow-lg">
+                    {serviceDropdownItems.map((item, idx) => (
+                      <React.Fragment key={item.href}>
+                        <Link
+                          href={item.href}
+                          role="menuitem"
+                          onClick={closeAllDesktopMenus}
+                          className={`block rounded-md px-3 py-2 text-sm transition-colors hover:bg-slate-50 hover:text-slate-900 ${
+                            idx === 0
+                              ? 'font-semibold text-lime-800'
+                              : 'font-medium text-slate-700'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                        {idx === 0 && (
+                          <div className="my-1 border-t border-slate-100" aria-hidden="true" />
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
+
+          <Link
+            href="/testimonials"
+            onClick={closeAllDesktopMenus}
+            className="shrink-0 whitespace-nowrap rounded text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 hover:underline hover:decoration-lime-600 hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-700"
+          >
+            Testimonials
+          </Link>
         </nav>
 
         {/* Zone 3: Single primary action button */}
@@ -253,6 +274,7 @@ export function SiteHeader() {
               <Link
                 href="/"
                 onClick={() => {
+                  setMobileAboutOpen(false);
                   setMobileServicesOpen(false);
                   setMobileOpen(false);
                 }}
@@ -260,26 +282,50 @@ export function SiteHeader() {
               >
                 Home
               </Link>
-              <Link
-                href="/about"
-                onClick={() => {
-                  setMobileServicesOpen(false);
-                  setMobileOpen(false);
-                }}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-              >
-                About Us
-              </Link>
-              <Link
-                href="/faq"
-                onClick={() => {
-                  setMobileServicesOpen(false);
-                  setMobileOpen(false);
-                }}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-              >
-                FAQ
-              </Link>
+
+              {/* Expandable Mobile About Us Submenu containing About Us and FAQ */}
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={mobileAboutOpen}
+                  onClick={() => setMobileAboutOpen((prev) => !prev)}
+                  className="flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                >
+                  <span>About Us</span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-slate-500 transition-transform duration-150 ${
+                      mobileAboutOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {mobileAboutOpen && (
+                  <div className="mt-1 ml-3 flex flex-col gap-0.5 border-l border-slate-200 pl-3">
+                    <Link
+                      href="/about"
+                      onClick={() => {
+                        setMobileAboutOpen(false);
+                        setMobileServicesOpen(false);
+                        setMobileOpen(false);
+                      }}
+                      className="flex min-h-[40px] items-center rounded-md px-3 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    >
+                      About Us
+                    </Link>
+                    <Link
+                      href="/faq"
+                      onClick={() => {
+                        setMobileAboutOpen(false);
+                        setMobileServicesOpen(false);
+                        setMobileOpen(false);
+                      }}
+                      className="flex min-h-[40px] items-center rounded-md px-3 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    >
+                      FAQ
+                    </Link>
+                  </div>
+                )}
+              </div>
 
               {/* Expandable Mobile Services Submenu */}
               <div>
@@ -304,6 +350,7 @@ export function SiteHeader() {
                         key={item.href}
                         href={item.href}
                         onClick={() => {
+                          setMobileAboutOpen(false);
                           setMobileServicesOpen(false);
                           setMobileOpen(false);
                         }}
@@ -321,8 +368,21 @@ export function SiteHeader() {
               </div>
 
               <Link
+                href="/testimonials"
+                onClick={() => {
+                  setMobileAboutOpen(false);
+                  setMobileServicesOpen(false);
+                  setMobileOpen(false);
+                }}
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+              >
+                Testimonials
+              </Link>
+
+              <Link
                 href="/#contact"
                 onClick={() => {
+                  setMobileAboutOpen(false);
                   setMobileServicesOpen(false);
                   setMobileOpen(false);
                 }}

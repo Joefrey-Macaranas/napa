@@ -11,8 +11,19 @@ import {
 } from '@/components/HomeInteractiveSections';
 import { ContactInquirySection } from '@/components/ContactInquirySection';
 import { SITE_CONFIG } from '@/lib/site-data';
+import {
+  computeReviewSummary,
+  getHomepageFeaturedTestimonials,
+} from '@/lib/testimonials-logic';
+import { readAllTestimonials } from '@/lib/testimonials-store';
 
-export default function HomePage() {
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const allTestimonials = await readAllTestimonials();
+  const featuredTestimonials = getHomepageFeaturedTestimonials(allTestimonials, 3);
+  const summary = computeReviewSummary(allTestimonials);
+
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <SiteHeader />
@@ -119,7 +130,11 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials Section */}
-        <TestimonialsSection />
+        <TestimonialsSection
+          testimonials={featuredTestimonials}
+          averageRating={summary.averageRating}
+          totalReviews={summary.totalReviews}
+        />
 
         {/* About & Interactive Facility Tour Section */}
         <AboutAndTourSection />
