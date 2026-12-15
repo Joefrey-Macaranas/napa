@@ -17,6 +17,7 @@ import {
   Droplets,
   Bandage,
   HeartPulse,
+  Activity,
 } from 'lucide-react';
 import {
   CLINICAL_SERVICES,
@@ -46,6 +47,8 @@ function getServiceIcon(slug: string) {
       return <Brain className="h-5 w-5 text-slate-900" />;
     case 'nursing-care':
       return <Stethoscope className="h-5 w-5 text-slate-900" />;
+    case 'rehabilitation':
+      return <Activity className="h-5 w-5 text-slate-900" />;
     case 'detoxification':
       return <ShieldCheck className="h-5 w-5 text-slate-900" />;
     case 'social-services-support':
@@ -315,18 +318,27 @@ export function ServicesGridSection() {
           <p className="mt-3 text-base text-slate-600">
             Napa Community Health Center offers a comprehensive range of specialized clinical, rehabilitative, and supportive care programs.
           </p>
+          <div className="mt-4">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-lime-800 hover:text-lime-900 hover:underline underline-offset-4"
+            >
+              <span>View All Healthcare Services</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
-        {/* 7 Color-Coded Service Blocks */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CLINICAL_SERVICES.map((service, index) => (
+        {/* 8 Color-Coded Service Blocks */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CLINICAL_SERVICES.map((service) => (
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
               onMouseEnter={() => setSelectedSlug(service.slug)}
               className={`group flex flex-col justify-between rounded-xl border p-6 transition-all duration-150 ${
                 CARD_TONE_CLASSES[service.tone]
-              } ${index === 6 ? 'sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center' : ''}`}
+              }`}
             >
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2.5">
@@ -342,11 +354,7 @@ export function ServicesGridSection() {
                 </p>
               </div>
 
-              <div
-                className={`mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 ${
-                  index === 6 ? 'lg:mt-0 lg:shrink-0' : ''
-                }`}
-              >
+              <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900">
                 <span>View Program Details</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>

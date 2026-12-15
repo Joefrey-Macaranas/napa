@@ -116,7 +116,7 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#services" className="text-slate-600 hover:text-slate-900 hover:underline">
+                  <Link href="/services" className="text-slate-600 hover:text-slate-900 hover:underline">
                     Services
                   </Link>
                 </li>

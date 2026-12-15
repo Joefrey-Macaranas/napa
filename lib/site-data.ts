@@ -47,52 +47,6 @@ export interface ClinicalService {
 
 export const CLINICAL_SERVICES: ClinicalService[] = [
   {
-    slug: 'mental-health-unit',
-    title: 'Mental Health Unit',
-    shortDescription:
-      'Structured behavioral wellness, psychiatric nursing, and compassionate therapeutic support in a calm, secure setting.',
-    tone: 'green',
-    heroTitle: 'Compassionate Behavioral & Mental Health Care in Napa',
-    heroSubtitle:
-      'Napa Community Health Center provides dedicated psychiatric nursing, medication stabilization, and structured therapeutic programming tailored to each resident.',
-    overviewTitle: 'Whole-Person Behavioral Support',
-    overviewBody:
-      'Our Mental Health Unit integrates board-certified psychiatric consultation with 24-hour skilled nursing supervision. Residents benefit from calm communal spaces, individualized sensory care plans, and close coordination with family members and community physicians across Napa County.',
-    featuredCallouts: [
-      {
-        title: 'Individualized Behavioral Care Plans',
-        description:
-          'Multidisciplinary assessments align psychiatric medication management, cognitive support, and daily wellness routines.',
-      },
-      {
-        title: 'Licensed Psychiatric Nursing Around the Clock',
-        description:
-          'Specially trained registered nurses monitor safety, comfort, and therapeutic progress 24 hours a day.',
-      },
-    ],
-    sections: [
-      {
-        heading: 'Structured Daily Therapeutic Programming',
-        body: 'Consistent daily rhythms reduce anxiety and encourage meaningful social connection. Residents participate in guided group activities, mindfulness sessions, and recreational therapy led by licensed specialists.',
-        highlights: [
-          'Individual and small-group psychosocial support',
-          'Medication reconciliation and physician-monitored titration',
-          'Trauma-informed communication and calm living quarters',
-          'Discharge planning with Napa County outpatient resources',
-        ],
-      },
-      {
-        heading: 'Family Collaboration & Continuity of Care',
-        body: 'We partner directly with families and designated representatives through regular care conferences so loved ones stay informed, supported, and confident in every stage of recovery.',
-        highlights: [
-          'Scheduled multidisciplinary family care conferences',
-          'Dedicated social services coordination',
-          'Seamless transition support to assisted living or home care',
-        ],
-      },
-    ],
-  },
-  {
     slug: 'nursing-care',
     title: 'Nursing Care',
     shortDescription:
@@ -139,75 +93,84 @@ export const CLINICAL_SERVICES: ClinicalService[] = [
     ],
   },
   {
-    slug: 'detoxification',
-    title: 'Detoxification',
+    slug: 'rehabilitation',
+    title: 'Rehabilitation',
     shortDescription:
-      'Medically supervised stabilization, symptom monitoring, and compassionate recovery transitions under clinical oversight.',
-    tone: 'sky',
-    heroTitle: 'Medically Supervised Detoxification & Stabilization',
+      'Seven-day-a-week physical, occupational, and speech therapy designed to rebuild strength, mobility, and daily independence.',
+    tone: 'green',
+    heroTitle: 'Post-Acute Rehabilitation in Napa, CA',
     heroSubtitle:
-      'Safe, clinically monitored withdrawal management and medical stabilization in a respectful, judgment-free Napa healthcare environment.',
-    overviewTitle: 'Safe Medical Stabilization First',
+      'Napa Community Health Center offers individualized physical, occupational, and speech therapy seven days a week to help residents recover safely after surgery, illness, or hospitalization.',
+    overviewTitle: 'Restoring Strength and Everyday Independence',
     overviewBody:
-      'Acute withdrawal and complex medical stabilization require attentive vital-sign monitoring, hydration support, and physician-directed comfort protocols. Our clinical team safeguards resident health while preparing a clear path toward ongoing wellness.',
+      'Our bright rehabilitation gym features parallel bars, gait and balance trainers, and daily-living practice stations. Licensed therapists partner closely with our 24-hour nursing staff and Napa Valley physicians so each resident progresses at a safe, encouraging pace.',
     featuredCallouts: [
       {
-        title: 'Continuous Vital & Symptom Monitoring',
+        title: 'Physical & Occupational Therapy',
         description:
-          'Evidence-based clinical scoring tools guide timely nursing interventions for comfort and physiological stability.',
+          'Targeted strength, balance, joint mobility, and everyday self-care training following orthopedic surgery or deconditioning.',
       },
       {
-        title: 'Coordinated Next-Step Recovery Planning',
+        title: 'Speech & Swallowing Therapy',
         description:
-          'Social workers and medical providers connect residents with continuing care and community support programs.',
+          'Specialized communication, cognitive-linguistic, and dysphagia rehabilitation coordinated with restorative dining.',
       },
     ],
     sections: [
       {
-        heading: 'Physician-Directed Comfort & Medical Oversight',
-        body: 'Every stabilization plan is tailored to the resident’s medical history, nutritional status, and co-occurring conditions, reducing acute medical risks during transition.',
+        heading: 'Seven-Day-a-Week Multidisciplinary Therapy',
+        body: 'Consistent therapeutic momentum shortens recovery timelines and builds confidence. Our therapy team evaluates each resident upon admission and aligns daily sessions with physician goals and nursing care.',
         highlights: [
-          '24/7 clinical nursing observation and comfort protocols',
-          'Hydration, electrolyte balance, and nutritional replenishment',
-          'Confidential, dignity-first care environment',
-          'Integrated behavioral health and social services support',
+          'Physical therapy for gait training, transfers, and joint recovery',
+          'Occupational therapy for bathing, dressing, and safe home routines',
+          'Speech-language pathology for swallowing safety and cognition',
+          'Home safety planning and adaptive equipment guidance before discharge',
         ],
       },
     ],
   },
   {
-    slug: 'social-services-support',
-    title: 'Social Services Support',
+    slug: 'mental-health-unit',
+    title: 'Mental Health Unit',
     shortDescription:
-      'Care navigation, family counseling, insurance coordination, and seamless discharge planning for residents and loved ones.',
+      'Structured behavioral wellness, psychiatric nursing, and compassionate therapeutic support in a calm, secure setting.',
     tone: 'green',
-    heroTitle: 'Dedicated Social Services & Care Navigation in Napa',
+    heroTitle: 'Compassionate Behavioral & Mental Health Care in Napa',
     heroSubtitle:
-      'Our social services team advocates for every resident, guiding families through admissions, care conferences, community resources, and smooth transitions home.',
-    overviewTitle: 'Supporting Residents and Families Together',
+      'Napa Community Health Center provides dedicated psychiatric nursing, medication stabilization, and structured therapeutic programming tailored to each resident.',
+    overviewTitle: 'Whole-Person Behavioral Support',
     overviewBody:
-      'Navigating skilled nursing care involves medical, emotional, and logistical decisions. Our licensed social services specialists serve as a dedicated bridge between residents, families, physicians, and Napa Valley community agencies.',
+      'Our Mental Health Unit integrates board-certified psychiatric consultation with 24-hour skilled nursing supervision. Residents benefit from calm communal spaces, individualized sensory care plans, and close coordination with family members and community physicians across Napa County.',
     featuredCallouts: [
       {
-        title: 'Seamless Hospital-to-Home Transitions',
+        title: 'Individualized Behavioral Care Plans',
         description:
-          'Early discharge planning arranges home health, durable medical equipment, and outpatient follow-up before departure.',
+          'Multidisciplinary assessments align psychiatric medication management, cognitive support, and daily wellness routines.',
       },
       {
-        title: 'Family Advocacy & Resource Guidance',
+        title: 'Licensed Psychiatric Nursing Around the Clock',
         description:
-          'Clear guidance on Medicare, Medi-Cal, private insurance authorizations, and advance care planning.',
+          'Specially trained registered nurses monitor safety, comfort, and therapeutic progress 24 hours a day.',
       },
     ],
     sections: [
       {
-        heading: 'Personalized Admissions & Discharge Coordination',
-        body: 'From the first admissions inquiry through discharge day, we remove administrative friction so families can focus on their loved one’s recovery.',
+        heading: 'Structured Daily Therapeutic Programming',
+        body: 'Consistent daily rhythms reduce anxiety and encourage meaningful social connection. Residents participate in guided group activities, mindfulness sessions, and recreational therapy led by licensed specialists.',
         highlights: [
-          'Psychosocial evaluations and resident rights advocacy',
-          'Insurance, Medicare, and Medi-Cal coordination',
-          'Home safety equipment and outpatient therapy scheduling',
-          'Emotional support for families adjusting to care transitions',
+          'Individual and small-group psychosocial support',
+          'Medication reconciliation and physician-monitored titration',
+          'Trauma-informed communication and calm living quarters',
+          'Discharge planning with Napa County outpatient resources',
+        ],
+      },
+      {
+        heading: 'Family Collaboration & Continuity of Care',
+        body: 'We partner directly with families and designated representatives through regular care conferences so loved ones stay informed, supported, and confident in every stage of recovery.',
+        highlights: [
+          'Scheduled multidisciplinary family care conferences',
+          'Dedicated social services coordination',
+          'Seamless transition support to assisted living or home care',
         ],
       },
     ],
@@ -362,6 +325,80 @@ export const CLINICAL_SERVICES: ClinicalService[] = [
           'Heart-healthy, low-sodium therapeutic meal planning',
           'Oxygen therapy and respiratory stamina support',
           'Direct communication with Napa Valley cardiology specialists',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'social-services-support',
+    title: 'Social Services Support',
+    shortDescription:
+      'Care navigation, family counseling, insurance coordination, and seamless discharge planning for residents and loved ones.',
+    tone: 'green',
+    heroTitle: 'Dedicated Social Services & Care Navigation in Napa',
+    heroSubtitle:
+      'Our social services team advocates for every resident, guiding families through admissions, care conferences, community resources, and smooth transitions home.',
+    overviewTitle: 'Supporting Residents and Families Together',
+    overviewBody:
+      'Navigating skilled nursing care involves medical, emotional, and logistical decisions. Our licensed social services specialists serve as a dedicated bridge between residents, families, physicians, and Napa Valley community agencies.',
+    featuredCallouts: [
+      {
+        title: 'Seamless Hospital-to-Home Transitions',
+        description:
+          'Early discharge planning arranges home health, durable medical equipment, and outpatient follow-up before departure.',
+      },
+      {
+        title: 'Family Advocacy & Resource Guidance',
+        description:
+          'Clear guidance on Medicare, Medi-Cal, private insurance authorizations, and advance care planning.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Personalized Admissions & Discharge Coordination',
+        body: 'From the first admissions inquiry through discharge day, we remove administrative friction so families can focus on their loved one’s recovery.',
+        highlights: [
+          'Psychosocial evaluations and resident rights advocacy',
+          'Insurance, Medicare, and Medi-Cal coordination',
+          'Home safety equipment and outpatient therapy scheduling',
+          'Emotional support for families adjusting to care transitions',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'detoxification',
+    title: 'Detoxification',
+    shortDescription:
+      'Medically supervised stabilization, symptom monitoring, and compassionate recovery transitions under clinical oversight.',
+    tone: 'sky',
+    heroTitle: 'Medically Supervised Detoxification & Stabilization',
+    heroSubtitle:
+      'Safe, clinically monitored withdrawal management and medical stabilization in a respectful, judgment-free Napa healthcare environment.',
+    overviewTitle: 'Safe Medical Stabilization First',
+    overviewBody:
+      'Acute withdrawal and complex medical stabilization require attentive vital-sign monitoring, hydration support, and physician-directed comfort protocols. Our clinical team safeguards resident health while preparing a clear path toward ongoing wellness.',
+    featuredCallouts: [
+      {
+        title: 'Continuous Vital & Symptom Monitoring',
+        description:
+          'Evidence-based clinical scoring tools guide timely nursing interventions for comfort and physiological stability.',
+      },
+      {
+        title: 'Coordinated Next-Step Recovery Planning',
+        description:
+          'Social workers and medical providers connect residents with continuing care and community support programs.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Physician-Directed Comfort & Medical Oversight',
+        body: 'Every stabilization plan is tailored to the resident’s medical history, nutritional status, and co-occurring conditions, reducing acute medical risks during transition.',
+        highlights: [
+          '24/7 clinical nursing observation and comfort protocols',
+          'Hydration, electrolyte balance, and nutritional replenishment',
+          'Confidential, dignity-first care environment',
+          'Integrated behavioral health and social services support',
         ],
       },
     ],

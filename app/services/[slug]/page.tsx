@@ -10,9 +10,9 @@ import { ContactInquirySection } from '@/components/ContactInquirySection';
 import {
   CLINICAL_SERVICES,
   SITE_CONFIG,
-  getServiceBySlug,
   type ServiceTone,
 } from '@/lib/site-data';
+import { resolveVerifiedService } from '@/lib/services-helpers';
 import { SITE_PHOTOS, getPhotoForServiceSlug } from '@/lib/site-images';
 
 const TONE_SURFACE: Record<ServiceTone, string> = {
@@ -31,7 +31,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = resolveVerifiedService(slug);
   if (!service) {
     return { title: 'Service Not Found | Napa Community Health Center' };
   }
@@ -47,7 +47,7 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = resolveVerifiedService(slug);
 
   if (!service) {
     notFound();
@@ -65,11 +65,11 @@ export default async function ServiceDetailPage({
         <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Link
-              href="/#services"
+              href="/services"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>All Clinical Services</span>
+              <span>All Healthcare Services</span>
             </Link>
 
             <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">

@@ -23,7 +23,7 @@ export default function NotFound() {
               Return Home
             </Link>
             <Link
-              href="/#services"
+              href="/services"
               className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
             >
               View Services

@@ -66,6 +66,7 @@ export function getPhotoForServiceSlug(slug: string): SitePhotoAsset {
       return SITE_PHOTOS.socialSupport;
     case 'nursing-care':
       return SITE_PHOTOS.hero;
+    case 'rehabilitation':
     case 'detoxification':
       return SITE_PHOTOS.aboutFacility;
     default:
