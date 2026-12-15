@@ -16,6 +16,7 @@ import {
   getHomepageFeaturedTestimonials,
 } from '@/lib/testimonials-logic';
 import { readAllTestimonials } from '@/lib/testimonials-store';
+import { getServerMapsConfig } from '@/lib/maps-config.server';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,7 @@ export default async function HomePage() {
   const allTestimonials = await readAllTestimonials();
   const featuredTestimonials = getHomepageFeaturedTestimonials(allTestimonials, 3);
   const summary = computeReviewSummary(allTestimonials);
+  const mapsConfig = await getServerMapsConfig();
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -142,8 +144,14 @@ export default async function HomePage() {
         {/* Services Grid & Clinical Spotlight Section */}
         <ServicesGridSection />
 
-        {/* Call Now Banner & Get In Touch Contact Form */}
-        <ContactInquirySection />
+        {/* Call Now Banner & Get In Touch Contact Form + Interactive Facility Map */}
+        <ContactInquirySection
+          mapsApiKey={mapsConfig.apiKey}
+          mapsAddress={mapsConfig.address}
+          mapsCoordinates={mapsConfig.coordinates}
+          mapsFormattedAddress={mapsConfig.formattedAddress}
+          mapsQuotaExceeded={mapsConfig.quotaExceeded}
+        />
       </main>
 
       <SiteFooter />

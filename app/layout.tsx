@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { MapsQuotaBanner } from '@/components/MapsQuotaBanner';
 
 export const metadata: Metadata = {
   title: 'Napa Community Health Center | Skilled Nursing & Rehabilitation in Napa, CA',
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="min-h-screen bg-white text-slate-900 antialiased" suppressHydrationWarning>
+        <MapsQuotaBanner />
         {children}
       </body>
     </html>

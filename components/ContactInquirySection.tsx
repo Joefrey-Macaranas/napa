@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { Phone, Mail, MapPin, Clock, CheckCircle2, AlertCircle, Send } from 'lucide-react';
 import { CLINICAL_SERVICES, SITE_CONFIG } from '@/lib/site-data';
 import { SITE_PHOTOS } from '@/lib/site-images';
+import { FacilityLocationMap } from '@/components/FacilityLocationMap';
+import type { MapCoordinates } from '@/lib/maps-helpers';
 
 interface FormState {
   name: string;
@@ -23,8 +25,18 @@ interface FieldErrors {
 
 export function ContactInquirySection({
   defaultService = '',
+  mapsApiKey = '',
+  mapsAddress,
+  mapsCoordinates = null,
+  mapsFormattedAddress = null,
+  mapsQuotaExceeded = false,
 }: {
   defaultService?: string;
+  mapsApiKey?: string;
+  mapsAddress?: string;
+  mapsCoordinates?: MapCoordinates | null;
+  mapsFormattedAddress?: string | null;
+  mapsQuotaExceeded?: boolean;
 }) {
   const [form, setForm] = useState<FormState>({
     name: '',
@@ -411,6 +423,14 @@ export function ContactInquirySection({
               </div>
             </div>
           </div>
+
+          <FacilityLocationMap
+            initialApiKey={mapsApiKey}
+            initialAddress={mapsAddress}
+            initialCoordinates={mapsCoordinates}
+            initialFormattedAddress={mapsFormattedAddress}
+            initialQuotaExceeded={mapsQuotaExceeded}
+          />
         </div>
       </section>
     </>

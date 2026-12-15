@@ -14,6 +14,7 @@ import {
 } from '@/lib/site-data';
 import { resolveVerifiedService } from '@/lib/services-helpers';
 import { SITE_PHOTOS, getPhotoForServiceSlug } from '@/lib/site-images';
+import { getServerMapsConfig } from '@/lib/maps-config.server';
 
 const TONE_SURFACE: Record<ServiceTone, string> = {
   green: 'border-lime-300 bg-lime-50',
@@ -55,6 +56,7 @@ export default async function ServiceDetailPage({
 
   const otherServices = CLINICAL_SERVICES.filter((item) => item.slug !== service.slug);
   const servicePhoto = getPhotoForServiceSlug(service.slug);
+  const mapsConfig = await getServerMapsConfig();
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
@@ -276,7 +278,14 @@ export default async function ServiceDetailPage({
           </div>
         </section>
 
-        <ContactInquirySection defaultService={service.title} />
+        <ContactInquirySection
+          defaultService={service.title}
+          mapsApiKey={mapsConfig.apiKey}
+          mapsAddress={mapsConfig.address}
+          mapsCoordinates={mapsConfig.coordinates}
+          mapsFormattedAddress={mapsConfig.formattedAddress}
+          mapsQuotaExceeded={mapsConfig.quotaExceeded}
+        />
       </main>
 
       <SiteFooter />
